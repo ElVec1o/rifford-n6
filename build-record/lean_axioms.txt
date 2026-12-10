@@ -1,0 +1,13 @@
+'RiffordN6.riffordN_six_le_of_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.st_of_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.lemma_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.lemma_W'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.riffordN_six_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.riffordN_six_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.riffordN_six_of_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/vico/Documents/elvec1o/LRC/programme/lean-mathlib/LRSpectrumFull/RiffordN6/Rules.lean:92:37: warning: unused variable `hw`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RiffordN6.lemma_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.jump_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiffordN6.jump_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]

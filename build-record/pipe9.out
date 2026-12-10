@@ -1,0 +1,25 @@
+######## P1 engine 01:17:53
+queue: 0 open items, 54 done
+queue finished: open items left 0, stop flag false
+######## P1 repair 01:17:53: cc1e07e63a43af95,a0a07f20a8dc765a,5d966f7e7219056d,
+RESFIX cc1e07e63a43af95 grafts=1 fixed=1 exact_nodes=1 null=0 nocover=0 badpts=0 bytes 26584582 -> 26584592 hash a8efd280b8a63e40 unres=0
+RESFIX a0a07f20a8dc765a grafts=0 fixed=0 exact_nodes=0 null=0 nocover=0 badpts=0 bytes 2137956 -> 2137956 hash 6f7221713fb1f2e5 unres=0
+RESFIX 5d966f7e7219056d grafts=2 fixed=2 exact_nodes=2 null=0 nocover=0 badpts=0 bytes 3563007 -> 3563027 hash 15a913e416dca6b1 unres=0
+######## P1 checker 01:18:11
+note: statement P1 matches the checker's table (windows, root rows)
+stats: nodes=10248169 leaves=10248113 children=10248112 dead=0 close_empty=0 close_split=56 items=54 facts=248891925 proved_by_rounding=248533212 small_den=354918 exact_basis=3324 exact_lp=466 empty_cells=5 shifted_cuts=5 maxden=5040 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_P1 id=P1 hash=fec8502f87e76d03
+P1 PASS 02:18:18
+######## P2a engine 02:18:18
+queue: 18 open items, 0 done
+queue finished: open items left 0, stop flag false
+######## P2a repair 02:49:09: edb796f76d8e1556,cc1e07e63a43af95,d273e18f95572b59,
+RESFIX edb796f76d8e1556 grafts=1 fixed=1 exact_nodes=1 null=0 nocover=0 badpts=0 bytes 26432247 -> 26432256 hash 81f2564bb6be0cae unres=0
+RESFIX cc1e07e63a43af95 grafts=1 fixed=1 exact_nodes=2 null=0 nocover=0 badpts=0 bytes 26575038 -> 26575060 hash 2c8309451a3af79c unres=0
+RESFIX d273e18f95572b59 grafts=2 fixed=2 exact_nodes=2 null=0 nocover=0 badpts=0 bytes 3564170 -> 3564190 hash a2b0d5500f639de1 unres=0
+######## P2a checker 02:49:53
+note: statement P2a matches the checker's table (windows, root rows)
+stats: nodes=11165370 leaves=11165309 children=11165308 dead=0 close_empty=0 close_split=61 items=58 facts=271087725 proved_by_rounding=270706816 small_den=376829 exact_basis=3583 exact_lp=497 empty_cells=0 shifted_cuts=6 maxden=5040 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_P2a id=P2a hash=99827bca47b216a4
+P2a PASS 04:02:42
+PIPE9DONE

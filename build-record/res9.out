@@ -1,0 +1,18 @@
+repair: fb02b5bc048356e6,2ffc5261f4662a36,810abac1d6b45b86,1d247a9255d0b1b2,
+RESFIX fb02b5bc048356e6 grafts=4 fixed=4 exact_nodes=8 null=0 nocover=0 badpts=0 bytes 8783486 -> 8783578 hash e22d35451383515c unres=0
+RESFIX 2ffc5261f4662a36 grafts=2 fixed=2 exact_nodes=2 null=0 nocover=0 badpts=0 bytes 29402249 -> 29402272 hash ca872d75f0bef058 unres=0
+RESFIX 810abac1d6b45b86 grafts=2 fixed=2 exact_nodes=3 null=0 nocover=0 badpts=0 bytes 29565251 -> 29565289 hash d36d72b452682909 unres=0
+RESFIX 1d247a9255d0b1b2 grafts=1 fixed=1 exact_nodes=1 null=0 nocover=0 badpts=0 bytes 30064996 -> 30065005 hash a2f6dc9ec79376de unres=0
+items still with unres:        0
+checker start 00:05:25
+note: statement U matches the checker's table (windows, root rows)
+stats: nodes=6964182 leaves=6964117 children=6964116 dead=0 close_empty=0 close_split=65 items=58 facts=233719218 proved_by_rounding=233645967 small_den=72767 exact_basis=177 exact_lp=307 empty_cells=0 shifted_cuts=2 maxden=4888 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_U id=U hash=caea18d221673f79
+U PASS 00:42:26: VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_U id=U hash=caea18d221673f79
+real3_U deleted, freed 4 GB
+continuing P1 P2a
+######## real9 P1 00:42:30 engine n6c9 ccl=8796093022207
+seed: n6c TRUNCATED nodes=20000 leaves=19985 pieces=20000 bad=0 unres=0 lps=1180162 secs=4.551 nodes_per_s=4395 maxrows=74 maxdepth=28 thin=89975 anomalies=0 hist=[10400, 3429, 2426, 1574, 955, 517, 295, 173, 111, 47, 33, 18, 7, 8, 3, 4] | ncert=435883 ncert0=553421 cert_round=434153 cert_smallden=6137 cert_fail=0 cert_alive=0 cert_none=0 cert_c0=0 dmax=3936 unproved=0 inexact_rows=0 items=16 stre
+queue: 16 open items, 0 done
+queue finished: open items left 0, stop flag false
+STOP bad/unres/residual in P1

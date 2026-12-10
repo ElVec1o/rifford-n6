@@ -1,0 +1,3 @@
+note: statement P1 matches the checker's table (windows, root rows)
+stats: nodes=10248169 leaves=10248113 children=10248112 dead=0 close_empty=0 close_split=56 items=54 facts=248891925 proved_by_rounding=248533212 small_den=354918 exact_basis=3324 exact_lp=466 empty_cells=5 shifted_cuts=5 maxden=5040 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_P1 id=P1 hash=fec8502f87e76d03

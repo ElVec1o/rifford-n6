@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "N_6 = 2 in Rifford's covering problem: reduction in Lean 4, certificates checked in exact arithmetic"
+authors:
+  - family-names: Bonfioli
+    given-names: Vico
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-11
+repository-code: "https://github.com/ElVec1o/rifford-n6"

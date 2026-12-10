@@ -1,0 +1,51 @@
+have: L 5 1:0 2:0 3:0 5:0
+have: L 5 1:0 2:0 4:0 5:0
+have: L 5 2:0 3:0 4:0 5:0
+have: L 4 1:0 2:0
+have: L 4 1:0 3:0
+have: L 4 2:0 3:0
+have: L 4 1:0 2:0 3:0
+PASS LS_5_1:-1_2:-1_3:-1_5:-1 COMPLETE nodes=4694 bad=0 unres=0  5bb8f1d6c60858
+PASS LS_5_1:-1_2:-1_4:-1_5:-1 COMPLETE nodes=6204 bad=0 unres=0  529d4aaa9fde5e
+PASS LS_5_2:-1_3:-1_4:-1_5:-1 TRUNCATED nodes=20000 bad=0 unres=0  b9aaa0f
+PASS LS_4_1:-1_2:-1 COMPLETE nodes=25 bad=0 unres=0  4899f6a10566da0c
+PASS LS_4_1:-1_3:-1 COMPLETE nodes=47 bad=0 unres=0  b678fa5361ec8bb6
+PASS LS_4_2:-1_3:-1 COMPLETE nodes=81 bad=0 unres=0  5977c61d35c7aaf3
+PASS LS_4_1:-1_2:-1_3:-1 COMPLETE nodes=28 bad=0 unres=0  c2ac7e1021d9fa7c
+PASS LS_4_1:0_1:1 COMPLETE nodes=44 bad=0 unres=0  e677dff8bfb6a122
+PASS LS_4_1:0_1:2 COMPLETE nodes=64 bad=0 unres=0  106ccf1687ed44e0
+PASS LS_4_1:0_1:3 COMPLETE nodes=62 bad=0 unres=0  0108cec289922908
+PASS LS_4_1:0_1:4 COMPLETE nodes=75 bad=0 unres=0  3297ad9b278db1df
+PASS LS_4_1:0_1:6 COMPLETE nodes=104 bad=0 unres=0  592376234749dc40
+PASS LS_4_1:0_2:-5 COMPLETE nodes=48 bad=0 unres=0  20414e7d344ceb42
+PASS LS_4_1:0_2:-4 COMPLETE nodes=47 bad=0 unres=0  078d8949ee89b406
+PASS LS_4_1:0_2:-3 COMPLETE nodes=46 bad=0 unres=0  bea99650e0be2172
+PASS LS_4_1:0_2:-2 COMPLETE nodes=42 bad=0 unres=0  18df43fd291c8394
+PASS LS_4_1:0_2:-1 COMPLETE nodes=39 bad=0 unres=0  6f3ed58e0378583c
+PASS LS_4_1:0_2:1 COMPLETE nodes=25 bad=0 unres=0  36540e45d0505da9
+PASS LS_4_1:0_2:2 COMPLETE nodes=34 bad=0 unres=0  1c5c5ff44d87d638
+PASS LS_4_1:0_2:3 COMPLETE nodes=42 bad=0 unres=0  7d1615b42aab3dd3
+PASS LS_4_1:0_2:4 COMPLETE nodes=45 bad=0 unres=0  ca840994da8983e0
+PASS LS_4_1:0_2:5 COMPLETE nodes=48 bad=0 unres=0  4d5f614adf071ad5
+PASS LS_4_1:0_2:6 COMPLETE nodes=52 bad=0 unres=0  23ea48f947eab542
+PASS LS_4_1:0_3:-5 COMPLETE nodes=67 bad=0 unres=0  2d17cb7959f7cd5a
+PASS LS_4_1:0_3:-4 COMPLETE nodes=60 bad=0 unres=0  ba32bad4b54b6d79
+PASS LS_4_1:0_3:-3 COMPLETE nodes=42 bad=0 unres=0  5c9eff7e8cdc28f9
+PASS LS_4_1:0_3:-2 COMPLETE nodes=42 bad=0 unres=0  069d2ab13a00ca1a
+PASS LS_4_1:0_3:-1 COMPLETE nodes=43 bad=0 unres=0  1c941c9c29982338
+PASS LS_4_1:0_3:1 COMPLETE nodes=40 bad=0 unres=0  1bec92fb1f18f22f
+PASS LS_4_1:0_3:2 COMPLETE nodes=40 bad=0 unres=0  d97669707fe67661
+PASS LS_4_1:0_3:3 COMPLETE nodes=40 bad=0 unres=0  cb34ecde0dfcf14f
+PASS LS_4_1:0_3:4 COMPLETE nodes=47 bad=0 unres=0  67057a1055ab31ad
+PASS LS_4_1:0_3:5 COMPLETE nodes=48 bad=0 unres=0  36b94b2708e34937
+PASS LS_4_2:0_3:-2 COMPLETE nodes=120 bad=0 unres=0  a2226bc80e9948e0
+PASS LS_4_2:0_3:-1 COMPLETE nodes=88 bad=0 unres=0  36a7247dc62934da
+PASS LS_4_2:0_3:1 COMPLETE nodes=89 bad=0 unres=0  fdd1d317e395b75d
+PASS LS_4_2:0_2:1 COMPLETE nodes=171 bad=0 unres=0  bd2d440f6a012f70
+PASS LS_4_2:0_2:2 COMPLETE nodes=278 bad=0 unres=0  7e7d493b0a4791e5
+PASS LS_4_2:0_2:3 COMPLETE nodes=293 bad=0 unres=0  1e829c9538d26897
+PASS LS_4_3:0_3:1 COMPLETE nodes=365 bad=0 unres=0  3b7af32ff3b6e112
+PASS LS_4_3:0_3:2 COMPLETE nodes=672 bad=0 unres=0  59bcf69415d8e8f6
+PASS LS_4_3:0_3:3 COMPLETE nodes=702 bad=0 unres=0  c7f0f0d842d4ec6c
+table lines:       50
+LISTS9DONE

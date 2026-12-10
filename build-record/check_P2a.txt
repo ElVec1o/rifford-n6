@@ -1,0 +1,3 @@
+note: statement P2a matches the checker's table (windows, root rows)
+stats: nodes=11165370 leaves=11165309 children=11165308 dead=0 close_empty=0 close_split=61 items=58 facts=271087725 proved_by_rounding=270706816 small_den=376829 exact_basis=3583 exact_lp=497 empty_cells=0 shifted_cuts=6 maxden=5040 failures=0
+VERDICT PASS /Users/vico/Documents/elvec1o/LRC/programme/private/INVENTION_2026_12/LP_CHAINS/n6_exact/cert/real9_P2a id=P2a hash=99827bca47b216a4
