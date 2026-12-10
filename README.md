@@ -1,6 +1,6 @@
 # N_6 = 2 in Rifford's covering problem: reduction in Lean 4, certificates checked in exact arithmetic
 
-Version 1.0.0 (2026-12-11). Author: Vico Bonfioli. Licence: CC-BY-4.0. Not peer reviewed.
+Version 1.0.1 (2026-12-11; 1.0.1 is a metadata-only re-release of 1.0.0 to mint the archive DOI). Author: Vico Bonfioli. Licence: CC-BY-4.0. Not peer reviewed.
 Repository: https://github.com/ElVec1o/rifford-n6. DOI: minted by Zenodo on release (added in the next version). Data bundle: pending (see below).
 
 ## Status (read this first)
