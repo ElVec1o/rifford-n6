@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 NP=${1:-6}; B=$ROOT/gen/target/release/n6gen; C=$ROOT/out/ctl; mkdir -p "$C" out/logs
 dir=$(awk -F'\t' '$1=="U"{print $2}' out/stmts.tsv)
 # the NP smallest parts with at least 200 leaves (plan line: P g src off end pre leaves)
-sel=$(awk '$1=="P" && $7>=200 {print $7, $2}' out/plans/U/plan.txt | sort -n | head -n "$NP" | awk '{print $2}')
+sel=$(awk '$1=="P" && $7>=200 {print $7, $2}' out/plans/U/plan.txt | sort -n | awk -v n="$NP" 'NR<=n {print $2}')
 args=()
 for g in $sel; do
   "$B" "streams/$dir" part="$ROOT/out/plans/U" parts="$g" > "out/logs/ctl-gen-$g.log" 2>&1 || { cat "out/logs/ctl-gen-$g.log"; exit 1; }
