@@ -45,10 +45,11 @@ jobs:
       - name: streams, producer, plan, generated modules
         id: plan
         run: |
+          mkdir -p out
           scripts/ci/fetch_streams.sh U P1 P2a lists
           (cd gen && cargo build --release --locked)
           scripts/ci/plan.sh ${{ inputs.jobs }} ${{ inputs.lanes }} ${{ inputs.pbudget }} | tee out/plan.log
-          if [ "${{ inputs.mode }}" = pilot ]; then python3 scripts/ci/pilot.py out ${{ inputs.lanes }}; fi
+          if [ "${{ inputs.mode }}" = pilot ]; then python3 scripts/ci/pilot.py out ${{ inputs.lanes }} | tee -a out/plan.log; fi
           grep '^chunks=' out/plan.log | tail -1 >> "$GITHUB_OUTPUT"
           bash scripts/ci/lists.sh base > out/base.txt
       - run: scripts/ci/build.sh out/base.txt base
