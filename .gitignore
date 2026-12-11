@@ -1,2 +1,9 @@
 target/
 .DS_Store
+
+# generated in CI
+out/
+streams/
+dl/
+lean/LRSpectrumFull/RiffordN6C/E/
+gen/target/

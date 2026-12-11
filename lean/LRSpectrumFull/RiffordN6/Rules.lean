@@ -1,4 +1,9 @@
-import LRSpectrumFull.RiffordN5.Multi
+module
+
+public import LRSpectrumFull.RiffordN5.Multi
+
+@[expose] public section
+
 
 /-!
 # `N₆`: Lemma P (witness polytope, kind 0) with the two jump forms

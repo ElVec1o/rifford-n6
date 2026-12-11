@@ -1,0 +1,143 @@
+# Kernel check of N_6 = 2 (Rifford's covering problem, six runners).
+# Every certificate is regenerated in CI from the tree streams (release assets of tag streams-v1, checked against
+# data/STREAMS_ARCHIVES.sha256 and data/STREAMS.sha256) by the untrusted producer gen/ (n6gen), and checked by the
+# Lean kernel (`Eq.refl true` on RiffordN6.Ck.chkSlice). Only Mathlib comes from `lake exe cache get`; no actions cache.
+# Oleans pass between jobs as artifacts; data modules export only `PartOK S G g` (certificate data stays private).
+# Triggered ONLY by hand.
+#   mode pilot: base + the 50 list statements + smallest/median/largest part of U, P1, P2a; final job runs the
+#               ledger/hash check on those parts and the negative controls, no assembly.
+#   mode full : base + all parts of U, P1, P2a and the 50 lists; final: ledger/hash check, negative controls,
+#               assembly, #print axioms riffordN_six (must be exactly [propext, Classical.choice, Quot.sound]).
+# Chunk jobs install only the Lean toolchain (the P<g> closure Ck <- AsmDefs <- LoadE <- E.<S>.G needs no Mathlib).
+name: n6-kernel-check
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [pilot, full]
+        default: pilot
+      jobs:
+        description: "number of chunk jobs (<= 250)"
+        default: "120"
+      lanes:
+        description: "lean processes per chunk job"
+        default: "4"
+      pbudget:
+        description: "leaves per part (n6gen plan)"
+        default: "15000"
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  # PLACEHOLDER: the tag whose release assets are n6_{U,P1,P2a,lists}.tar.zst; set when the data release is published.
+  STREAMS_TAG: streams-v1
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - name: streams, producer, plan, generated modules
+        id: plan
+        run: |
+          scripts/ci/fetch_streams.sh U P1 P2a lists
+          (cd gen && cargo build --release --locked)
+          scripts/ci/plan.sh ${{ inputs.jobs }} ${{ inputs.lanes }} ${{ inputs.pbudget }} | tee out/plan.log
+          if [ "${{ inputs.mode }}" = pilot ]; then python3 scripts/ci/pilot.py out ${{ inputs.lanes }}; fi
+          grep '^chunks=' out/plan.log | tail -1 >> "$GITHUB_OUTPUT"
+          bash scripts/ci/lists.sh base > out/base.txt
+      - run: scripts/ci/build.sh out/base.txt base
+      - name: pack plans and generated sources
+        run: tar -cf out/plans.tar out/stmts.tsv out/plans out/jobs gen/target/release/n6gen lean/LRSpectrumFull/RiffordN6C/E
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: |
+            out/oleans-base.tar
+            out/plans.tar
+            out/ledger-base.tsv
+            out/plan.log
+          overwrite: true
+          retention-days: 14
+
+  chunk:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.base.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh core
+      - uses: actions/download-artifact@v4
+        with:
+          name: base
+          path: out/in
+      - name: regenerate and kernel-check the parts of this chunk
+        run: |
+          tar -xf out/in/oleans-base.tar && tar -xf out/in/plans.tar && rm out/in/*.tar
+          need=$(cut -f2 out/jobs/job${{ matrix.chunk }}.txt | sort -u | awk '{if($1~/^T/)print "lists"; else print $1}' | sort -u)
+          scripts/ci/fetch_streams.sh $need
+          scripts/ci/job.sh ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-chunk-${{ matrix.chunk }}
+          path: |
+            out/logs
+            out/ledger-chunk*.tsv
+          overwrite: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oleans-chunk-${{ matrix.chunk }}
+          path: |
+            out/oleans-chunk*.tar
+            out/ledger-chunk*.tsv
+          overwrite: true
+          retention-days: 14
+
+  final:
+    if: ${{ !cancelled() && !failure() }}
+    needs: [base, chunk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ci/setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: base
+          path: out/in
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: oleans-chunk-*
+          merge-multiple: true
+          path: out/in
+      - name: unpack, check ledger, assemble, axioms
+        run: |
+          tar -xf out/in/oleans-base.tar && tar -xf out/in/plans.tar
+          for t in out/in/oleans-chunk*.tar; do tar -xf "$t"; rm "$t"; done
+          scripts/ci/fetch_streams.sh U
+          if [ "${{ inputs.mode }}" = full ]; then scripts/ci/final.sh asm; else N6_PARTIAL=1 scripts/ci/final.sh noasm; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            out/ledger-*.tsv
+            out/in/ledger-*.tsv
+            out/axioms.txt
+            out/ctl/Ctl.lean
+            out/ctl/ctl.log
+            out/logs
+          overwrite: true
+          retention-days: 14

@@ -1,5 +1,10 @@
-import LRSpectrumFull.RiffordN6.Main
-import LRSpectrumFull.CoveringEffective
+module
+
+public import LRSpectrumFull.RiffordN6.Main
+public import LRSpectrumFull.CoveringEffective
+
+@[expose] public section
+
 
 /-! # `N₆ = 2`, conditional on the search statements (lower bound from `CoveringEffective`) -/
 

@@ -1,4 +1,9 @@
-import LRSpectrumFull.RiffordN6.Cluster
+module
+
+public import LRSpectrumFull.RiffordN6.Cluster
+
+@[expose] public section
+
 
 /-!
 # `N₆ = 2`, conditional on the search statements `U`, `P1`, `P2a` and the list `L2.3`
