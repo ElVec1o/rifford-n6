@@ -140,3 +140,12 @@ is responsible for the content and for the decision to publish.
 ## Licence
 
 CC-BY-4.0, see `LICENSE.md`.
+
+## Citation and licence
+
+CC-BY-4.0, author Vico Bonfioli. Any reuse of this repository or of part of it, including the Lean code and
+adaptations or ports of it, requires attribution in the form given in [`NOTICE.md`](NOTICE.md):
+
+> Vico Bonfioli, *N_6 = 2 in Rifford's covering problem: reduction in Lean 4, certificates checked in exact arithmetic*, Zenodo, https://doi.org/10.5281/zenodo.25073907. Source: https://github.com/ElVec1o/rifford-n6.
+
+Anyone who uses or reproves a result stated here is asked to cite it in the same form.
