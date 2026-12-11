@@ -1,20 +1,28 @@
-# N_6 = 2 in Rifford's covering problem: reduction in Lean 4, certificates checked in exact arithmetic
+# N_6 = 2 in Rifford's covering problem: fully verified in Lean 4, end to end
 
-Version 1.0.1 (2026-12-11; 1.0.1 is a metadata-only re-release of 1.0.0 to mint the archive DOI). Author: Vico Bonfioli. Licence: CC-BY-4.0. Not peer reviewed.
-Repository: https://github.com/ElVec1o/rifford-n6. DOI (v1.0.1): 10.5281/zenodo.25073908; all versions: 10.5281/zenodo.25073907. Data bundle: pending (see below).
+Version 1.1.0 (2026-12-12). Earlier: 1.0.1 (2026-12-11, DOI 10.5281/zenodo.25073908, metadata-only re-release of 1.0.0, then Lean-pending). Author: Vico Bonfioli. Licence: CC-BY-4.0. Not peer reviewed.
+Repository: https://github.com/ElVec1o/rifford-n6. All versions: 10.5281/zenodo.25073907 (the DOI of this version is minted by Zenodo on release). The certificate streams are the pre-release asset `streams-v1` of this repository (hash-pinned in `data/STREAMS.sha256`).
 
 ## Status (read this first)
 
+**`N_6 = 2` is verified in Lean 4 end to end, including the certificate data, and was rebuilt from scratch on public CI.**
+GitHub Actions run [48797468137](https://github.com/ElVec1o/rifford-n6/actions/runs/48797468137) (workflow `n6-kernel-check`, commit `6af2394`, 2026-12-11/12, 122 jobs, all successful) kernel-checked all 4,542 certificate parts and the 50 lists and assembled the theorem. Final job output (verbatim; full lines in `build-record/ci_run_48797468137_final.txt`):
+
+    ledger: all 4542 parts kernel-checked in this run; sources and oleans match their ledger hashes
+    CONTROLS PASS: 12 corrupted slices rejected by the kernel, 3 untouched slices accepted
+    BUILD PASS asm
+    'RiffordN6.Ck.riffordN_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+    FINAL PASS: riffordN 6 = 2, standard axioms only
+
 | Component | Status |
 |---|---|
-| Reduction of `riffordN 6 = 2` to four search statements (lists, U, P1, P2a): Lemmas U, W′, CW, ICW, coverage arithmetic, lower bound | **Lean-verified** (development tree, 2026-12-11): `RiffordN6.riffordN_six_of_search`, axioms `propext`, `Classical.choice`, `Quot.sound` only; no `sorry`, no `native_decide` |
-| Lemma P with the jump forms (Lemma M, nested cascade), used by the certificate leaves | Lean-verified (`RiffordN6.lemma_P`, `jump_M`, `jump_cascade`), standard axioms; not yet connected to the data |
-| The search statements U, P1, P2a and the 50 lists | **Certificates verified by an independent exact Rust checker** (`n6check6`, `VERDICT PASS` for all; see `CERTIFICATES.md`) |
-| Lean checking of the certificate data (the step `checker accepts -> U_stmt` etc.) | **In progress**; to be added in a later version via a CI rebuild |
-| Clean rebuild of the Lean layer outside the development tree | Not yet done |
+| Reduction of `riffordN 6 = 2` to four search statements (lists, U, P1, P2a) | Lean-verified: `RiffordN6.riffordN_six_of_search` |
+| Lean checker for the certificate data (packed forms, box rule, leaf kinds, soundness `SoundA`-`SoundF`) | Lean-verified: `RiffordN6.Ck.*`; the checker is a Lean program run by the kernel (`decide`-style), proved sound |
+| The data itself (U, P1, P2a, 50 lists; 316M facts; about 140-150 core-hours) | **Kernel-checked from scratch on GitHub Actions** (base job, 120 chunk jobs, final job) |
+| Final theorem `RiffordN6.Ck.riffordN_six : riffordN 6 = 2` | standard axioms only; no `sorry`, no `native_decide` |
+| Independent exact Rust checker (`n6check2`) | still PASS for all streams (second, independent check; see `CERTIFICATES.md`) |
 
-So the statement `N_6 = 2` currently rests on (a) the Lean kernel for the reduction and (b) the Rust checker and its
-exact arithmetic for the four search statements. It is not a fully Lean-verified result in this version.
+Scope of the claim: the Lean statement is `CoveringAtInfinity.riffordN 6 = 2` as defined in our covering-at-infinity release; that this statement is the intended mathematical problem is a reading of the definitions, not something Lean checks. The axiom print is taken from the module-form `#print axioms`: the final job's public oleans carry the axiom lists computed when each part was compiled, and those oleans are hash-ledgered. The 12 corrupted-slice controls (multiplier, row index, leaf row, domain, local/global indices, fact tag, split, out-of-range and backward references) are all rejected by the kernel.
 
 ## Statement
 
@@ -24,7 +32,7 @@ such that every `z ∈ [1, ∞)^d` admits a time `t ∈ K_{⟦0,N-1⟧}(δ_d)` w
 `δ_d = 1/(d + 2)` (and `N_d = ∞` if no `N` works). In Lean this is `CoveringAtInfinity.riffordN`
 (`CoveringAtInfinity.lean`, from our covering-at-infinity release, DOI 10.5281/zenodo.24953580).
 
-Result (conditional as in the status table):
+Result:
 
     N_6 = 2,   i.e. with δ_6 = 1/8 every z ∈ [1,∞)^6 is covered within the first two rounds, and one round is not enough.
 
@@ -115,11 +123,11 @@ Search (optional): `cd rust/engine && cargo build --release` (package `n6c7`), t
 `scripts/stmts.sh` and the pipeline `scripts/pipe9.sh`. The search is multithreaded and the item split depends on
 timing, so a rerun gives a different but equally checkable stream; see the provenance note in `CERTIFICATES.md`.
 
-Lean: `lean/BUILD.md`.
+Lean: `lean/BUILD.md`. Public from-scratch kernel rebuild: workflow `.github/workflows/n6-kernel-check.yml` (mode `full`).
 
 ## What is NOT claimed
 
-- Not a complete Lean proof of `N_6 = 2` in this version; the data side is pending.
+- Not a formally verified bridge between the Lean definition of `riffordN` and the original paper formulation beyond the definitions in our covering-at-infinity release.
 - No claim beyond `N_6 = 2` (no `N_7`, no lonely-runner statement for seven runners in general).
 - No priority claim was checked exhaustively; whether `N_6` was determined elsewhere was not exhaustively searched.
 - No human referee has read the proofs or code.

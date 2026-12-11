@@ -1,0 +1,17 @@
+2026-12-11T14:08:06.8898529Z BUILD PASS base
+2026-12-11T19:24:39.7810637Z ledger: all 4542 parts kernel-checked in this run; sources and oleans match their ledger hashes
+2026-12-11T19:24:47.4708495Z mutated rowidx 0 pos 39 0 -> 1
+2026-12-11T19:24:47.4907559Z mutated leafrow 0 pos 20 3 -> 4
+2026-12-11T19:24:47.5116423Z mutated dom 0 pos 46 3 -> 4
+2026-12-11T19:24:47.5317605Z mutated local 0 pos 11 1 -> 2
+2026-12-11T19:24:47.5516057Z mutated global 0 pos 9 1115 -> 1116
+2026-12-11T19:24:47.5714684Z mutated lid 0 pos 31 16 -> 17
+2026-12-11T19:24:47.5912918Z mutated facttag 0 pos 36 0 -> 1
+2026-12-11T19:24:47.6108024Z mutated split 0 pos 0 0 -> h:=-h
+2026-12-11T19:24:47.6305040Z mutated local 0 pos 11 1 -> 99999
+2026-12-11T19:24:47.6501286Z mutated global 0 pos 9 1115 -> 99999
+2026-12-11T19:24:47.6533228Z mutated multz slice 1 zeroed 2 multipliers
+2026-12-11T19:24:54.2002470Z CONTROLS PASS: 12 corrupted slices rejected by the kernel, 3 untouched slices accepted
+2026-12-11T19:25:26.5084991Z BUILD PASS asm
+2026-12-11T19:25:31.4222485Z 'RiffordN6.Ck.riffordN_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-11T19:25:31.5889971Z FINAL PASS: riffordN 6 = 2, standard axioms only
