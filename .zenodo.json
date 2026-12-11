@@ -1,16 +1,38 @@
 {
-  "title": "N_6 = 2 in Rifford's covering problem: reduction in Lean 4, certificates checked in exact arithmetic",
+  "title": "N_6 = 2 in Rifford's covering problem: fully verified in Lean 4, end to end",
   "upload_type": "software",
-  "description": "<p>Lean 4 reduction of riffordN 6 = 2 to four search statements (lists, U, P1, P2a), verified in the development tree with the axioms propext, Classical.choice and Quot.sound only, and polytope-subdivision certificates for the search statements accepted by an independent exact Rust checker (VERDICT PASS for all). The Lean checking of the certificate data is not yet done, so this version is not a fully Lean-verified proof of N_6 = 2. The certificate streams (about 390 MB) are not in this archive; their SHA-256 sums are in data/STREAMS.sha256. Related: Rifford, arXiv:2111.13688; our covering-at-infinity release (10.5281/zenodo.24953580) and N_5 = 2 release (10.5281/zenodo.25022471). Not peer reviewed. An AI system (Claude, Anthropic) produced the code, computations and text; the questions and research directions came from the author.</p>",
-  "creators": [{"name": "Bonfioli, Vico"}],
+  "description": "<p>Lean 4 proof that N_6 = 2 in Rifford's covering problem (riffordN 6 = 2), verified end to end: the reduction to four search statements (lists, U, P1, P2a), a Lean checker for the certificate data with soundness proofs, and the certificate data itself (316 million facts), kernel-checked from scratch on GitHub Actions (run 48797468137, 122 jobs, all successful). The final theorem RiffordN6.Ck.riffordN_six depends only on propext, Classical.choice and Quot.sound; 12 corrupted-slice controls are rejected by the kernel. An independent exact Rust checker also accepts all certificate streams. The certificate streams (about 390 MB) are a pre-release asset of the GitHub repository, hash-pinned in data/STREAMS.sha256. Related: Rifford, arXiv:2111.13688; our covering-at-infinity release (10.5281/zenodo.24953580) and N_5 = 2 release (10.5281/zenodo.25022471). Not peer reviewed. An AI system (Claude, Anthropic) produced the code, computations and text; the questions and research directions came from the author.</p>",
+  "creators": [
+    {
+      "name": "Bonfioli, Vico"
+    }
+  ],
   "license": "cc-by-4.0",
-  "version": "1.0.1",
-  "publication_date": "2026-12-11",
+  "version": "1.1.0",
+  "publication_date": "2026-12-12",
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.24953580", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.5281/zenodo.25022471", "relation": "references", "scheme": "doi"},
-    {"identifier": "arXiv:2111.13688", "relation": "references", "scheme": "arxiv"}
+    {
+      "identifier": "10.5281/zenodo.24953580",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25022471",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2111.13688",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
   ],
   "access_right": "open",
-  "keywords": ["Rifford covering problem", "lonely runner conjecture", "formal verification", "Lean 4", "exact certificates"]
+  "keywords": [
+    "Rifford covering problem",
+    "lonely runner conjecture",
+    "formal verification",
+    "Lean 4",
+    "exact certificates"
+  ]
 }
