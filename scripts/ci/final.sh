@@ -41,7 +41,13 @@ scripts/ci/ctl.sh
 [ "$MODE" = asm ] || { echo "FINAL DRY RUN PASS (ledger + controls; assembly skipped)"; exit 0; }
 bash scripts/ci/lists.sh asm > out/asm.txt
 scripts/ci/build.sh out/asm.txt asm
-{ echo "import LRSpectrumFull.RiffordN6C.E.Final6"; echo "#print axioms RiffordN6.Ck.riffordN_six"; } > out/Axioms.lean
+# The axiom file must be a `module`: a non-module importer needs every transitive .olean.private ("missing data file"),
+# which the chunk jobs delete by design. In Lean 4.30 each module's olean carries, for every exported declaration, the
+# axiom list computed at export time over the FULL private bodies (Lean/Util/CollectAxioms.lean, exportedAxiomsExt), and
+# collectAxioms uses those entries for imported constants. So p<g>'s axioms were fixed by the kernel-checked compile in
+# its chunk job, inside the public olean whose sha256 is ledgered and re-checked above; a sorry or extra axiom in any
+# private body propagates to riffordN_six (control tested locally: private sorry -> [sorryAx] with .olean.private gone).
+{ echo "module"; echo "import LRSpectrumFull.RiffordN6C.E.Final6"; echo "#print axioms RiffordN6.Ck.riffordN_six"; } > out/Axioms.lean
 cd lean
 LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)" "$(lake env which lean)" ../out/Axioms.lean | tee ../out/axioms.txt
 grep -q "'RiffordN6.Ck.riffordN_six' depends on axioms: \[propext, Classical.choice, Quot.sound\]" ../out/axioms.txt
